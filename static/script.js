@@ -13,8 +13,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const errorCard = document.getElementById("errorCard");
   const errorMessage = document.getElementById("errorMessage");
 
-  // API Config
-  const API_URL = "http://127.0.0.1:8000/predict";
+  // API URL (Works on Render and locally when served by FastAPI)
+  const API_URL = "/predict";
 
   // --- Dark Mode Handling ---
   themeToggle.addEventListener("click", () => {
@@ -38,15 +38,13 @@ document.addEventListener("DOMContentLoaded", () => {
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
 
-    // Field Validation
     if (!form.checkValidity()) {
       form.reportValidity();
       return;
     }
 
-    // Collect Data matching LoanFeatures Schema strictly
     const payload = {
-      Age: parseInt(document.getElementById("Age").value, 10),
+      Age: parseInt(document.getElementById("Age").value),
       Gender: document.getElementById("Gender").value,
       Marital_Status: document.getElementById("Marital_Status").value,
       Education: document.getElementById("Education").value,
@@ -55,17 +53,16 @@ document.addEventListener("DOMContentLoaded", () => {
       Monthly_Income: parseFloat(document.getElementById("Monthly_Income").value),
       Existing_Loan: document.getElementById("Existing_Loan").value,
       Loan_Amount: parseFloat(document.getElementById("Loan_Amount").value),
-      Loan_Term: parseInt(document.getElementById("Loan_Term").value, 10),
+      Loan_Term: parseInt(document.getElementById("Loan_Term").value),
       Interest_Rate: parseFloat(document.getElementById("Interest_Rate").value),
-      Credit_Score: parseInt(document.getElementById("Credit_Score").value, 10),
+      Credit_Score: parseInt(document.getElementById("Credit_Score").value),
       Debt_to_Income_Ratio: parseFloat(document.getElementById("Debt_to_Income_Ratio").value),
       Property_Area: document.getElementById("Property_Area").value,
-      Previous_Defaults: parseInt(document.getElementById("Previous_Defaults").value, 10),
+      Previous_Defaults: parseInt(document.getElementById("Previous_Defaults").value),
       Bank_Balance: parseFloat(document.getElementById("Bank_Balance").value),
       Employment_Length: parseFloat(document.getElementById("Employment_Length").value)
     };
 
-    // UI State: Loading
     setLoading(true);
 
     try {
@@ -78,46 +75,47 @@ document.addEventListener("DOMContentLoaded", () => {
       });
 
       if (!response.ok) {
-        throw new Error(`Server returned HTTP ${response.status}`);
+        const text = await response.text();
+        throw new Error(`HTTP ${response.status}: ${text}`);
       }
 
       const result = await response.json();
 
-      // Handle Prediction Response
       if (result.prediction === "Approved") {
         showCard(approvedCard);
       } else if (result.prediction === "Rejected") {
         showCard(rejectedCard);
       } else {
-        throw new Error("Unexpected prediction value received.");
+        throw new Error("Unexpected response received from API.");
       }
 
     } catch (err) {
-      console.error("Prediction API Error:", err);
-      errorMessage.textContent = err.message || "Failed to reach prediction backend.";
+      console.error(err);
+      errorMessage.textContent = err.message;
       showCard(errorCard);
     } finally {
       setLoading(false);
     }
   });
 
-  // Helper Functions
   function setLoading(isLoading) {
+    submitBtn.disabled = isLoading;
+
     if (isLoading) {
-      submitBtn.disabled = true;
       spinner.classList.remove("hidden");
       btnText.textContent = "Processing...";
     } else {
-      submitBtn.disabled = false;
       spinner.classList.add("hidden");
       btnText.textContent = "Predict Loan Approval";
     }
   }
 
-  function showCard(cardToShow) {
-    [placeholderCard, approvedCard, rejectedCard, errorCard].forEach((card) => {
-      card.classList.add("hidden");
-    });
-    cardToShow.classList.remove("hidden");
+  function showCard(card) {
+    placeholderCard.classList.add("hidden");
+    approvedCard.classList.add("hidden");
+    rejectedCard.classList.add("hidden");
+    errorCard.classList.add("hidden");
+
+    card.classList.remove("hidden");
   }
 });
