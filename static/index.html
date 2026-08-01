@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loan Default Prediction</title>
+  <!-- Google Fonts & Font Awesome Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Inside <head> -->
+  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="stylesheet" href="/static/style.css" />
+<!-- Right before </body> -->
+<script src="/static/script.js"></script>
+</head>
+<body>
+  <script src="/static/script.js"></script>
+  <!-- Sticky Navbar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="brand">
+        <i class="fa-solid fa-file-invoice-dollar brand-icon"></i>
+        <span>LoanGuard AI</span>
+      </div>
+      <button id="themeToggle" class="theme-toggle" aria-label="Toggle Dark Mode">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Container -->
+  <main class="main-container">
+    <header class="header-section">
+      <h1>Loan Default Prediction</h1>
+      <p>Enter applicant financial and demographic details to assess loan approval risk using Machine Learning.</p>
+    </header>
+
+    <div class="content-grid">
+      <!-- Input Form Card -->
+      <section class="card form-card">
+        <div class="card-header">
+          <h2><i class="fa-solid fa-sliders"></i> Applicant Details</h2>
+          <button type="button" id="resetBtn" class="btn-reset" title="Reset Form">
+            <i class="fa-solid fa-rotate-left"></i> Reset
+          </button>
+        </div>
+
+        <form id="loanForm" novalidate>
+          <div class="form-grid">
+            
+            <!-- Personal Info -->
+            <div class="form-group">
+              <label for="Age"><i class="fa-solid fa-user"></i> Age</label>
+              <input type="number" id="Age" name="Age" min="18" max="100" placeholder="e.g. 35" required />
+            </div>
+
+            <div class="form-group">
+              <label for="Gender"><i class="fa-solid fa-venus-mars"></i> Gender</label>
+              <select id="Gender" name="Gender" required>
+                <option value="" disabled selected>Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="Marital_Status"><i class="fa-solid fa-heart"></i> Marital Status</label>
+              <select id="Marital_Status" name="Marital_Status" required>
+                <option value="" disabled selected>Select Status</option>
+                <option value="Single">Single</option>
+                <option value="Married">Married</option>
+                <option value="Divorced">Divorced</option>
+                <option value="Widowed">Widowed</option>
+                <option value="Unknown">Unknown</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="Education"><i class="fa-solid fa-graduation-cap"></i> Education Level</label>
+              <select id="Education" name="Education" required>
+                <option value="" disabled selected>Select Education</option>
+                <option value="High School">High School</option>
+                <option value="Bachelor">Bachelor</option>
+                <option value="Master">Master</option>
+                <option value="PhD">PhD</option>
+                <option value="Unknown">Unknown</option>
+              </select>
+            </div>
+
+            <!-- Employment & Income -->
+            <div class="form-group">
+              <label for="Employment_Type"><i class="fa-solid fa-briefcase"></i> Employment Type</label>
+              <select id="Employment_Type" name="Employment_Type" required>
+                <option value="" disabled selected>Select Employment</option>
+                <option value="Salaried">Salaried</option>
+                <option value="Business">Business</option>
+                <option value="Self-Employed">Self-Employed</option>
+                <option value="Unemployed">Unemployed</option>
+                <option value="UNKNOWN">UNKNOWN</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="Employment_Length"><i class="fa-solid fa-business-time"></i> Employment Length (Yrs)</label>
+              <input type="number" id="Employment_Length" name="Employment_Length" step="0.5" min="0" placeholder="e.g. 5" required />
+            </div>
+
+            <div class="form-group">
+              <label for="Annual_Income"><i class="fa-solid fa-money-bill-wave"></i> Annual Income ($)</label>
+              <input type="number" id="Annual_Income" name="Annual_Income" min="0" placeholder="e.g. 60000" required />
+            </div>
+
+            <div class="form-group">
+              <label for="Monthly_Income"><i class="fa-solid fa-wallet"></i> Monthly Income ($)</label>
+              <input type="number" id="Monthly_Income" name="Monthly_Income" min="0" placeholder="e.g. 5000" required />
+            </div>
+
+            <!-- Loan & Credit Details -->
+            <div class="form-group">
+              <label for="Loan_Amount"><i class="fa-solid fa-hand-holding-dollar"></i> Requested Loan Amount ($)</label>
+              <input type="number" id="Loan_Amount" name="Loan_Amount" min="0" placeholder="e.g. 20000" required />
+            </div>
+
+            <div class="form-group">
+              <label for="Loan_Term"><i class="fa-solid fa-calendar-days"></i> Loan Term (Months)</label>
+              <input type="number" id="Loan_Term" name="Loan_Term" min="1" placeholder="e.g. 36" required />
+            </div>
+
+            <div class="form-group">
+              <label for="Interest_Rate"><i class="fa-solid fa-percent"></i> Interest Rate (%)</label>
+              <input type="number" id="Interest_Rate" name="Interest_Rate" step="0.01" min="0" placeholder="e.g. 7.5" required />
+            </div>
+
+            <div class="form-group">
+              <label for="Credit_Score"><i class="fa-solid fa-gauge-high"></i> Credit Score</label>
+              <input type="number" id="Credit_Score" name="Credit_Score" min="300" max="850" placeholder="300 - 850" required />
+            </div>
+
+            <div class="form-group">
+              <label for="Debt_to_Income_Ratio"><i class="fa-solid fa-scale-balanced"></i> Debt-to-Income Ratio</label>
+              <input type="number" id="Debt_to_Income_Ratio" name="Debt_to_Income_Ratio" step="0.01" min="0" max="1" placeholder="0.00 - 1.00" required />
+            </div>
+
+            <div class="form-group">
+              <label for="Bank_Balance"><i class="fa-solid fa-piggy-bank"></i> Current Bank Balance ($)</label>
+              <input type="number" id="Bank_Balance" name="Bank_Balance" min="0" placeholder="e.g. 12000" required />
+            </div>
+
+            <div class="form-group">
+              <label for="Existing_Loan"><i class="fa-solid fa-building-columns"></i> Existing Active Loan?</label>
+              <select id="Existing_Loan" name="Existing_Loan" required>
+                <option value="" disabled selected>Select Option</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="Previous_Defaults"><i class="fa-solid fa-triangle-exclamation"></i> Previous Defaults Count</label>
+              <input type="number" id="Previous_Defaults" name="Previous_Defaults" min="0" placeholder="e.g. 0" required />
+            </div>
+
+            <div class="form-group full-width">
+              <label for="Property_Area"><i class="fa-solid fa-house-user"></i> Property Location Area</label>
+              <select id="Property_Area" name="Property_Area" required>
+                <option value="" disabled selected>Select Area</option>
+                <option value="Urban">Urban</option>
+                <option value="Semiurban">Semiurban</option>
+                <option value="Rural">Rural</option>
+              </select>
+            </div>
+
+          </div>
+
+          <button type="submit" class="btn-submit" id="submitBtn">
+            <span class="btn-text">Predict Loan Approval</span>
+            <div class="spinner hidden" id="spinner"></div>
+          </button>
+        </form>
+      </section>
+
+      <!-- Result Display Area -->
+      <section class="result-container" id="resultContainer">
+        <!-- Initial Placeholder State -->
+        <div class="card result-placeholder" id="placeholderCard">
+          <i class="fa-solid fa-chart-line placeholder-icon"></i>
+          <h3>Awaiting Input</h3>
+          <p>Fill out the applicant details and submit the form to predict loan approval status.</p>
+        </div>
+
+        <!-- Approved Result Card -->
+        <div class="card result-card approved hidden" id="approvedCard">
+          <div class="result-icon-wrapper">
+            <i class="fa-solid fa-circle-check"></i>
+          </div>
+          <h2>Loan Approved</h2>
+          <p class="result-message">Congratulations! The loan is likely to be approved based on the risk evaluation model.</p>
+        </div>
+
+        <!-- Rejected Result Card -->
+        <div class="card result-card rejected hidden" id="rejectedCard">
+          <div class="result-icon-wrapper">
+            <i class="fa-solid fa-circle-xmark"></i>
+          </div>
+          <h2>Loan Rejected</h2>
+          <p class="result-message">Based on the provided financial parameters and credit profile, the loan application is likely to be rejected.</p>
+        </div>
+
+        <!-- Error Card -->
+        <div class="card result-card error hidden" id="errorCard">
+          <div class="result-icon-wrapper">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+          </div>
+          <h2>Connection Error</h2>
+          <p class="result-message" id="errorMessage">Unable to communicate with prediction service.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Powered by <strong>FastAPI</strong> & <strong>Machine Learning</strong></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
